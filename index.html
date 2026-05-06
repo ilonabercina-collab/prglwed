@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Андрей & Илона | Свадебное приглашение</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Quicksand:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #faf7f2; font-family: 'Quicksand', sans-serif; color: #4a3a32; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 24px 20px; }
+
+        .hero-photo { max-width: 580px; margin: 0 auto 40px; border-radius: 48px; position: relative; }
+        .hero-photo img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 48px; }
+        .names-overlay { position: absolute; bottom: 12%; left: 0; right: 0; text-align: center; background: linear-gradient(0deg, rgba(0,0,0,0.3), transparent); padding: 20px; border-radius: 48px; pointer-events: none; }
+        .names-overlay h1 { font-family: 'Great Vibes', cursive; font-size: 3rem; color: white; text-shadow: 0 2px 12px rgba(0,0,0,0.5); }
+        .names-overlay p { font-family: 'Playfair Display', serif; font-size: 1rem; letter-spacing: 3px; color: #fff5e8; }
+
+        .card { background: white; border-radius: 48px; padding: 32px; margin: 32px 0; border: 1px solid #ede3db; }
+        h2 { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: #9c7b68; margin-bottom: 20px; }
+        .timeline { display: flex; flex-direction: column; gap: 18px; }
+        .timeline-item { display: flex; border-bottom: 1px solid #f0e4db; padding-bottom: 12px; }
+        .time { font-weight: 700; width: 85px; color: #ba8b6e; font-size: 1.2rem; }
+
+        .map { border-radius: 36px; overflow: hidden; margin: 20px 0; }
+        iframe { width: 100%; height: 320px; border: 0; }
+
+        .calendar { background: #fef9f4; border-radius: 40px; padding: 15px; max-width: 380px; margin: 20px auto; text-align: center; }
+        .weekdays, .dates { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 8px; }
+        .cal-day { padding: 6px; background: white; border-radius: 30px; }
+        .cal-day.wedding { background: #dcc2b0; color: white; }
+
+        .photo-grid { display: flex; flex-wrap: wrap; gap: 35px; justify-content: center; margin: 40px 0; }
+        .photo-card { width: 260px; text-align: center; }
+        .photo-card img { width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 42px; box-shadow: 0 12px 22px rgba(0,0,0,0.08); }
+
+        /* ===== АТЛАСНЫЕ ЦВЕТА (без полосок, с мягким бликом) ===== */
+        .dress-palette { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin: 20px 0; }
+        .dress-palette-item { text-align: center; width: 100px; }
+        .color-chip {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            margin: 0 auto 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+        .atlas-sheen {
+            position: relative;
+        }
+        .atlas-sheen::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(115deg, 
+                rgba(255,255,255,0) 0%, 
+                rgba(255,255,255,0.3) 40%,
+                rgba(255,255,255,0.6) 50%,
+                rgba(255,255,255,0.3) 60%,
+                rgba(255,255,255,0) 100%);
+            transform: skewX(-15deg);
+            animation: atlasMove 8s infinite ease-in-out;
+            pointer-events: none;
+        }
+        @keyframes atlasMove {
+            0% { left: -100%; }
+            50% { left: 150%; }
+            100% { left: 150%; }
+        }
+        .dress-palette-item span {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: #8b6e5d;
+            cursor: pointer;
+            padding: 2px 4px;
+            border-radius: 30px;
+        }
+
+        .contacts { background: #faf1ea; border-radius: 48px; padding: 28px; text-align: center; }
+        .phones { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+        .phones a { background: white; padding: 8px 20px; border-radius: 50px; text-decoration: none; color: #9c7b68; }
+
+        .poll-form { background: #fefaf6; border-radius: 48px; padding: 35px; margin: 30px 0; }
+        .form-group { margin-bottom: 20px; }
+        label { font-weight: 600; display: block; margin-bottom: 8px; color: #9c7b68; }
+        input, select, textarea { width: 100%; padding: 14px 18px; border-radius: 60px; border: 1px solid #e6d5cb; font-family: 'Quicksand', sans-serif; background: white; }
+        .submit-btn { background: #cdb6a8; color: white; border: none; padding: 14px 35px; border-radius: 50px; font-weight: bold; cursor: pointer; }
+
+        /* Режим редактирования */
+        .edit-mode-active .editable-image, 
+        .edit-mode-active .editable-text,
+        .edit-mode-active .dress-title-edit,
+        .edit-mode-active .dress-name-edit { outline: 2px dashed #c9a28b; outline-offset: 4px; cursor: pointer; background: rgba(201,162,139,0.05); border-radius: 20px; }
+        .edit-panel { display: none; position: fixed; bottom: 20px; right: 20px; background: #cdb6a8; color: white; padding: 8px 16px; border-radius: 40px; gap: 10px; z-index: 1000; }
+        .edit-mode-active .edit-panel { display: flex; }
+        .edit-btn { background: white; color: #9c7b68; border: none; padding: 4px 12px; border-radius: 30px; cursor: pointer; }
+        
+        @media (max-width: 700px) { .names-overlay h1 { font-size: 2rem; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Главное фото -->
+    <div class="hero-photo editable-image">
+        <img id="mainPhoto" src="main.jpg" onerror="this.src='https://placehold.co/900x1200/e8ddd4/c29475?text=Загрузите+main.jpg'">
+        <div class="names-overlay"><h1>Андрей & Илона</h1><p>08.08.2026</p></div>
+    </div>
+
+    <!-- Приветствие -->
+    <div class="card editable-text" id="greetingText">
+        <h2>Дорогие гости!</h2>
+        <p>Мы с радостью приглашаем вас на нашу свадьбу. Будем счастливы разделить с вами этот день, наполненный любовью и теплом.</p>
+    </div>
+
+    <!-- Место + программа -->
+    <div class="card">
+        <h2><i class="fas fa-map-marker-alt"></i> Место торжества</h2>
+        <p><strong>Ресторан «У Петровича»</strong><br>Воронежская область, Лискинский район, село Нижний Икорец, ул. Кирова, 100А</p>
+        <p><strong>Сбор гостей:</strong> 15:30</p>
+        <div class="map"><iframe id="weddingMap" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d24180.806441878416!2d39.74651415!3d50.98183465!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4135b8f0d0c7b1f3%3A0x9a67b42c0c1e2c0b!2z0J3QuNC20L3QuNC5INCY0LrQvtGA0LXRhw!5e0!3m2!1sru!2sru!4v1650000000000!5m2!1sru!2sru" allowfullscreen=""></iframe></div>
+        
+        <h2 style="margin-top:24px;"><i class="far fa-clock"></i> Программа дня</h2>
+        <div class="timeline editable-text" id="programBlock">
+            <div class="timeline-item"><span class="time">15:30</span><span>Фуршет</span></div>
+            <div class="timeline-item"><span class="time">16:00</span><span>Выездная регистрация</span></div>
+            <div class="timeline-item"><span class="time">17:00</span><span>Банкет</span></div>
+            <div class="timeline-item"><span class="time">22:00</span><span>Завершение</span></div>
+        </div>
+    </div>
+
+    <!-- Фотогалерея -->
+    <h2 style="text-align:center;">Наши фотографии</h2>
+    <div class="photo-grid">
+        <div class="photo-card editable-image"><img id="photo1Img" src="photo1.jpg" onerror="this.src='https://placehold.co/500x500/edd9cf/ca9a80?text=photo1.jpg'"></div>
+        <div class="photo-card editable-image"><img id="photo2Img" src="photo2.jpg" onerror="this.src='https://placehold.co/500x500/e9d1c4/c39072?text=photo2.jpg'"></div>
+    </div>
+
+    <!-- Календарь -->
+    <div class="calendar"><div><strong>Август 2026</strong></div><div class="weekdays"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div><div class="dates" id="calendarDates"></div><div style="margin-top:8px;">❤️ 8 августа — наш день</div></div>
+
+    <!-- Таймер -->
+    <div class="card" style="text-align:center;"><h2>До свадьбы осталось</h2><div style="display:flex; justify-content:center; gap:25px;"><div><span id="days" style="font-size:2rem; font-weight:bold; color:#ba8b6e;">0</span><br>дней</div><div><span id="hours" style="font-size:2rem; font-weight:bold;">0</span><br>часов</div><div><span id="minutes" style="font-size:2rem; font-weight:bold;">0</span><br>минут</div><div><span id="seconds" style="font-size:2rem; font-weight:bold;">0</span><br>секунд</div></div></div>
+
+    <!-- Дресс-код (АТЛАС, без полосок) -->
+    <div class="card" id="dressCodeBlock">
+        <h2 class="editable-text dress-title-edit"><i class="fas fa-tshirt"></i> Дресс-код</h2>
+        <div class="editable-text" id="dressDesc" style="margin-bottom: 15px;">
+            <p>Нежные оттенки, атласные ткани:</p>
+        </div>
+        <div class="dress-palette" id="dressPalette">
+            <div class="dress-palette-item"><div class="color-chip atlas-sheen" style="background: #D8A7A0;"></div><span class="dress-name-edit">Пыльно-розовый</span></div>
+            <div class="dress-palette-item"><div class="color-chip atlas-sheen" style="background: #E7B9B0;"></div><span class="dress-name-edit">Пастельно-розовый</span></div>
+            <div class="dress-palette-item"><div class="color-chip atlas-sheen" style="background: #F7E5D9;"></div><span class="dress-name-edit">Кремовый</span></div>
+            <div class="dress-palette-item"><div class="color-chip atlas-sheen" style="background: #F3D2CD;"></div><span class="dress-name-edit">Пудровый</span></div>
+            <div class="dress-palette-item"><div class="color-chip atlas-sheen" style="background: #FFD2B5;"></div><span class="dress-name-edit">Персиковый</span></div>
+        </div>
+    </div>
+
+    <!-- Анкета -->
+    <div class="poll-form"><h2><i class="fas fa-envelope-open-text"></i> Подтвердите присутствие</h2><p>Пожалуйста, ответьте на вопросы</p><form id="guestForm"><div class="form-group"><label>Ваше имя *</label><input type="text" id="guestName" required></div><div class="form-group"><label>Вы будете присутствовать?</label><select id="attending" required><option value="">Выберите</option><option value="С радостью приду!">✅ С радостью приду!</option><option value="К сожалению, не смогу">❌ Не смогу</option><option value="Буду с +1">👫 Буду с гостем</option></select></div><div class="form-group"><label>Пожелания по алкоголю</label><textarea id="alcoholWishes" rows="2"></textarea></div><div class="form-group"><label>Комментарии</label><textarea id="comments" rows="2"></textarea></div><button type="submit" class="submit-btn">📨 Отправить ответ</button></form><div id="formStatus" style="margin-top:15px;"></div></div>
+
+    <!-- Контакты -->
+    <div class="contacts"><h2><i class="fas fa-phone-alt"></i> Контакты</h2><div class="phones"><a href="tel:+79802490502">📞 Илона: 8 (980) 249-05-02</a><a href="tel:+79525507344">📞 Андрей: 8 (952) 550-73-44</a></div></div>
+</div>
+
+<!-- Панель редактирования -->
+<div class="edit-panel" id="editPanel"><span>🔧 Режим правки</span><button class="edit-btn" id="enableTextEditBtn">📝 Править текст</button><button class="edit-btn" id="enablePhotoModeBtn">🖼️ Заменить фото</button><button class="edit-btn" id="exitEditBtn">🚪 Выйти</button></div>
+
+<script>
+    let editMode = false;
+    function setEditMode(enable) { editMode = enable; if(enable) document.body.classList.add('edit-mode-active'); else document.body.classList.remove('edit-mode-active'); }
+    document.addEventListener('keydown', (e) => { if(e.ctrlKey && e.shiftKey && e.key === 'E') { e.preventDefault(); setEditMode(!editMode); if(editMode) alert('Режим редактирования включён'); } });
+    
+    document.getElementById('enableTextEditBtn')?.addEventListener('click', () => {
+        if(!editMode) return;
+        const textBlocks = [document.getElementById('greetingText'), document.getElementById('programBlock'), document.getElementById('dressDesc')];
+        textBlocks.forEach(block => {
+            if(block && !block.hasAttribute('contenteditable')) {
+                block.setAttribute('contenteditable', 'true');
+                block.style.backgroundColor = '#fff4e8';
+                block.addEventListener('blur', () => localStorage.setItem(`edit_${block.id}`, block.innerHTML));
+                const saved = localStorage.getItem(`edit_${block.id}`);
+                if(saved && block.id) block.innerHTML = saved;
+            }
+        });
+        const dressTitle = document.querySelector('.dress-title-edit');
+        if(dressTitle && !dressTitle.hasAttribute('contenteditable')) {
+            dressTitle.setAttribute('contenteditable', 'true');
+            dressTitle.style.backgroundColor = '#fff4e8';
+            dressTitle.addEventListener('blur', () => localStorage.setItem('dressTitle', dressTitle.innerHTML));
+            if(localStorage.getItem('dressTitle')) dressTitle.innerHTML = localStorage.getItem('dressTitle');
+        }
+        document.querySelectorAll('.dress-name-edit').forEach(span => {
+            if(!span.hasAttribute('contenteditable')) {
+                span.setAttribute('contenteditable', 'true');
+                span.style.backgroundColor = '#fff4e8';
+                span.style.display = 'inline-block';
+                span.style.padding = '2px 8px';
+                span.style.borderRadius = '30px';
+                span.addEventListener('blur', () => localStorage.setItem(`color_${span.innerText}`, span.innerText));
+            }
+        });
+        alert('Теперь вы можете редактировать: приветствие, программу, описание дресс-кода и названия цветов. Кликните на любой текст.');
+    });
+    
+    function setupPhotoReplacement(imgElement, name) {
+        if(!imgElement) return;
+        imgElement.onclick = () => {
+            if(!editMode) return;
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.onchange = (e) => {
+                const file = e.target.files[0];
+                if(file) {
+                    const reader = new FileReader();
+                    reader.onload = (ev) => {
+                        imgElement.src = ev.target.result;
+                        alert(`Фото заменено! Для сохранения для всех гостей загрузите файл "${name}" на GitHub.`);
+                    };
+                    reader.readAsDataURL(file);
+                }
+            };
+            input.click();
+        };
+    }
+    
+    document.getElementById('enablePhotoModeBtn')?.addEventListener('click', () => {
+        if(!editMode) return;
+        setupPhotoReplacement(document.getElementById('mainPhoto'), 'main.jpg');
+        setupPhotoReplacement(document.getElementById('photo1Img'), 'photo1.jpg');
+        setupPhotoReplacement(document.getElementById('photo2Img'), 'photo2.jpg');
+        alert('Режим замены фото включён. Нажмите на любое фото.');
+    });
+    
+    document.getElementById('exitEditBtn')?.addEventListener('click', () => setEditMode(false));
+    
+    function buildCalendar() { const year=2026, month=7; const firstDay = new Date(year,month,1).getDay(); const daysInMonth = new Date(year,month+1,0).getDate(); let startOffset = firstDay===0?6:firstDay-1; let html=''; let day=1; for(let i=0;i<6;i++){ for(let j=0;j<7;j++){ if(i===0 && j<startOffset) html+='<div class="cal-day"></div>'; else if(day<=daysInMonth){ html+=`<div class="cal-day ${day===8?'wedding':''}">${day}</div>`; day++; } else html+='<div class="cal-day"></div>'; } } document.getElementById('calendarDates').innerHTML = html; } buildCalendar();
+    
+    function updateTimer() { const target = new Date(2026,7,8,15,30,0); const diff = target - new Date(); if(diff<=0) return; document.getElementById('days').innerText = Math.floor(diff/86400000); document.getElementById('hours').innerText = Math.floor((diff%86400000)/3600000); document.getElementById('minutes').innerText = Math.floor((diff%3600000)/60000); document.getElementById('seconds').innerText = Math.floor((diff%60000)/1000); } updateTimer(); setInterval(updateTimer,1000);
+    
+    document.getElementById('guestForm')?.addEventListener('submit', (e) => { e.preventDefault(); const name = document.getElementById('guestName').value.trim(); const attending = document.getElementById('attending').value; if(!name || !attending) { document.getElementById('formStatus').innerHTML = '⚠️ Заполните имя и статус'; return; } const alcohol = document.getElementById('alcoholWishes').value; const comments = document.getElementById('comments').value; const body = `Имя: ${name}%0AПрисутствие: ${attending}%0AАлкоголь: ${alcohol || '—'}%0AКомментарии: ${comments || '—'}%0A---%0AСвадьба Андрея и Илоны`; window.location.href = `mailto:ilonabercina@gmail.com?subject=Ответ от ${name}&body=${encodeURIComponent(body)}`; document.getElementById('formStatus').innerHTML = '✅ Спасибо! Отправьте письмо. Мы получим ваш ответ!'; document.getElementById('guestForm').reset(); });
+    
+    const savedGreeting = localStorage.getItem('edit_greetingText');
+    if(savedGreeting && document.getElementById('greetingText')) document.getElementById('greetingText').innerHTML = savedGreeting;
+    const savedProgram = localStorage.getItem('edit_programBlock');
+    if(savedProgram && document.getElementById('programBlock')) document.getElementById('programBlock').innerHTML = savedProgram;
+    const savedDressDesc = localStorage.getItem('edit_dressDesc');
+    if(savedDressDesc && document.getElementById('dressDesc')) document.getElementById('dressDesc').innerHTML = savedDressDesc;
+    const savedTitle = localStorage.getItem('dressTitle');
+    if(savedTitle) document.querySelector('.dress-title-edit').innerHTML = savedTitle;
+</script>
+</body>
+</html>
